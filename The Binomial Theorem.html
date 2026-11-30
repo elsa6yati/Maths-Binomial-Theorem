@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 11 Mathematics — Chapter 2: The Binomial Theorem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Scholarly Math Typography & Custom Utilities */
+        .math-expr {
+            font-family: 'Lora', Georgia, serif;
+            letter-spacing: 0.01em;
+        }
+        .math-expr sup, .math-expr sub {
+            font-size: 0.72em;
+            line-height: 0;
+        }
+        .comb-pre {
+            display: inline-block;
+            vertical-align: super;
+            font-size: 0.72em;
+            margin-right: 1px;
+        }
+        .comb-sub {
+            display: inline-block;
+            vertical-align: sub;
+            font-size: 0.72em;
+            margin-left: 1px;
+        }
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 3px;
+            font-size: 0.88em;
+            line-height: 1.1;
+        }
+        .frac-num {
+            border-bottom: 1.2px solid currentColor;
+            padding: 0 4px 2px 4px;
+        }
+        .frac-den {
+            padding: 2px 4px 0 4px;
+        }
+        .pascal-cell {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .pascal-cell:hover {
+            transform: scale(1.12);
+            z-index: 10;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+
+    <style id="full-site-refresh">
+        :root {
+            --site-ink: #172554;
+            --site-blue: #4f46e5;
+            --site-cyan: #06b6d4;
+            --site-line: #dbe4f0;
+        }
+        html { 
+            scroll-behavior: smooth; 
+            scroll-padding-top: 6rem; 
+        }
+        body {
+            background:
+                radial-gradient(circle at 8% 16%, rgba(99,102,241,.055), transparent 25rem),
+                radial-gradient(circle at 92% 48%, rgba(6,182,212,.045), transparent 28rem),
+                #f8fafc;
+        }
+        ::selection { 
+            background: #c7d2fe; 
+            color: #312e81; 
+        }
+        header { 
+            transition: box-shadow .25s ease, background .25s ease; 
+        }
+        header.is-scrolled { 
+            box-shadow: 0 12px 30px rgba(15,23,42,.10); 
+        }
+        .site-progress {
+            position: fixed; 
+            inset: 0 auto auto 0; 
+            height: 3px; 
+            width: 0;
+            z-index: 100; 
+            background: linear-gradient(90deg,#6366f1,#06b6d4);
+            box-shadow: 0 0 12px rgba(99,102,241,.45);
+        }
+        .hero-refresh {
+            isolation: isolate;
+            background:
+                radial-gradient(ellipse at 80% 20%, rgba(99,102,241,.34), transparent 34%),
+                radial-gradient(ellipse at 15% 90%, rgba(6,182,212,.18), transparent 36%),
+                linear-gradient(125deg,#0f172a 0%,#1e1b4b 54%,#111827 100%);
+        }
+        .hero-refresh::before, .hero-refresh::after {
+            content:""; 
+            position:absolute; 
+            border-radius:50%; 
+            pointer-events:none; 
+            z-index:-1;
+            filter:blur(2px); 
+            opacity:.42;
+        }
+        .hero-refresh::before {
+            width:21rem;
+            height:21rem;
+            right:5%;
+            top:-10rem;
+            border:1px solid rgba(165,180,252,.32);
+            box-shadow:0 0 0 28px rgba(99,102,241,.045),0 0 0 58px rgba(99,102,241,.035);
+            animation:orbit-drift 16s ease-in-out infinite alternate;
+        }
+        .hero-refresh::after {
+            width:13rem;
+            height:13rem;
+            right:27%;
+            bottom:-9rem;
+            background:radial-gradient(circle,rgba(34,211,238,.28),transparent 70%);
+            animation:glow-drift 8s ease-in-out infinite alternate;
+        }
+        .hero-math-float {
+            position:absolute; 
+            color:rgba(199,210,254,.18); 
+            font-family:Georgia,serif;
+            font-weight:600; 
+            pointer-events:none; 
+            user-select:none;
+            animation:math-float 7s ease-in-out infinite;
+        }
+        .hero-math-float.one { 
+            right:9%;
+            top:24%;
+            font-size:clamp(2rem,5vw,4.5rem); 
+        }
+        .hero-math-float.two { 
+            right:23%;
+            bottom:16%;
+            font-size:2rem;
+            animation-delay:-2.5s; 
+        }
+        .hero-math-float.three { 
+            right:5%;
+            bottom:12%;
+            font-size:1.5rem;
+            animation-delay:-4s; 
+        }
+        .hero-refresh .hero-content > * {
+            opacity:0; 
+            transform:translateY(18px);
+            animation:hero-enter .75s cubic-bezier(.2,.75,.25,1) forwards;
+        }
+        .hero-refresh .hero-content > *:nth-child(1){
+            animation-delay:.08s
+        }
+        .hero-refresh .hero-content > *:nth-child(2){
+            animation-delay:.2s
+        }
+        .hero-refresh .hero-content > *:nth-child(3){
+            animation-delay:.34s
+        }
+        .hero-refresh .hero-content > *:nth-child(4){
+            animation-delay:.48s
+        }
+        .hero-refresh a { 
+            transition:transform .22s ease, box-shadow .22s ease, background .22s ease; 
+        }
+        .hero-refresh a:hover { 
+            transform:translateY(-3px); 
+            box-shadow:0 14px 28px rgba(0,0,0,.22); 
+        }
+        main > section { 
+            position:relative; 
+        }
+        main > section:not(:first-child)::before {
+            content:""; 
+            position:absolute; 
+            top:-2.6rem; 
+            left:0; 
+            right:0; 
+            height:1px;
+            background:linear-gradient(90deg,transparent,#dbe4f0 18%,#c7d2fe 50%,#dbe4f0 82%,transparent);
+        }
+        main .bg-white.rounded-2xl, main .bg-white.rounded-xl,
+        main .bg-slate-50.rounded-xl, main .bg-slate-50.rounded-2xl {
+            transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+        main .bg-white.rounded-2xl:hover {
+            transform:translateY(-3px); 
+            box-shadow:0 18px 38px rgba(30,41,59,.075);
+            border-color:#c7d2fe;
+        }
+        .reveal-on-scroll {
+            opacity:0; 
+            transform:translateY(22px);
+            transition:opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+        }
+        .reveal-on-scroll.is-visible { 
+            opacity:1; 
+            transform:translateY(0); 
+        }
+        nav a { 
+            position:relative; 
+        }
+        nav a::after {
+            content:""; 
+            position:absolute; 
+            left:12px; 
+            right:12px; 
+            bottom:3px;
+            height:2px; 
+            border-radius:2px; 
+            background:#6366f1;
+            transform:scaleX(0); 
+            transform-origin:left; 
+            transition:transform .2s ease;
+        }
+        nav a.active-link::after { 
+            transform:scaleX(1); 
+        }
+        nav a.active-link { 
+            color:#4338ca; 
+            background:#eef2ff; 
+        }
+        button, a { 
+            -webkit-tap-highlight-color:transparent; 
+        }
+        button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+            outline:3px solid rgba(99,102,241,.38); 
+            outline-offset:3px;
+        }
+        input, select { 
+            accent-color:#4f46e5; 
+        }
+        .site-footer {
+            background:linear-gradient(120deg,#0f172a,#1e1b4b);
+            color:#cbd5e1; margin-top:5rem;
+        }
+        .back-to-top {
+            position:fixed; 
+            right:1.25rem; 
+            bottom:1.25rem; 
+            z-index:45;
+            width:2.8rem;
+            height:2.8rem;
+            border-radius:1rem;
+            border:1px solid #c7d2fe;
+            background:rgba(255,255,255,.92);
+            color:#4338ca;
+            box-shadow:0 8px 24px rgba(15,23,42,.14);
+            display:grid;
+            place-items:center;
+            opacity:0;
+            pointer-events:none;
+            transform:translateY(10px);
+            transition:all .25s ease;
+        }
+        .back-to-top.visible { 
+            opacity:1;
+            pointer-events:auto;
+            transform:translateY(0); 
+        }
+        .back-to-top:hover { 
+            background:#eef2ff;
+            transform:translateY(-3px); 
+        }
+        @keyframes hero-enter { 
+            to { 
+                opacity:1;
+                transform:translateY(0); 
+            } 
+        }
+        @keyframes orbit-drift { 
+            to { 
+                transform:translate(-22px,28px) rotate(18deg); 
+            } 
+        }
+        @keyframes glow-drift { 
+            to { 
+                transform:translate(25px,-18px) scale(1.18); 
+            } 
+        }
+        @keyframes math-float { 
+            0%,100%{
+                transform:translateY(0) rotate(-4deg)
+            } 
+            50%{
+                transform:translateY(-16px) rotate(4deg)
+            } 
+        }
+        @media (max-width:767px) {
+            .hero-refresh { 
+                padding-top:3.5rem;
+                padding-bottom:3.75rem; 
+            }
+            .hero-math-float.one { 
+                right:4%;
+                top:8%;
+                opacity:.65; 
+            }
+            .hero-math-float.two { 
+                right:7%;
+                bottom:7%; 
+            }
+            main { 
+                padding-top:2.5rem; 
+            }
+            main > section:not(:first-child)::before { 
+                top:-1.6rem; 
+            }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            *,*::before,*::after { 
+                scroll-behavior:auto!important;
+                animation-duration:.01ms!important;
+                animation-iteration-count:1!important;
+                transition-duration:.01ms!important; 
+            }
+            .reveal-on-scroll { 
+                opacity:1;transform:none; 
+            }
+        }
+    </style>
+
+
+<style id="hero-banner-animation">
+
+        /* Hero Banner Animation */
+        .hero-banner {
+            isolation: isolate;
+        }
+        .hero-glow {
+            position: absolute;
+            width: 22rem;
+            height: 22rem;
+            border-radius: 9999px;
+            filter: blur(70px);
+            opacity: 0.22;
+            pointer-events: none;
+            z-index: 0;
+            animation: hero-glow-drift 12s ease-in-out infinite alternate;
+        }
+        .hero-glow-one {
+            top: -10rem;
+            right: 4%;
+            background: #6366f1;
+        }
+        .hero-glow-two {
+            bottom: -15rem;
+            left: 25%;
+            background: #0ea5e9;
+            animation-delay: -6s;
+        }
+        .hero-equation {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            opacity: 0.075;
+            font-family: 'Lora', Georgia, serif;
+            font-size: clamp(8rem, 24vw, 19rem);
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            pointer-events: none;
+            animation: equation-float 9s ease-in-out infinite;
+        }
+        .hero-symbol {
+            position: absolute;
+            z-index: 1;
+            color: #c7d2fe;
+            opacity: 0.24;
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 600;
+            pointer-events: none;
+            user-select: none;
+            animation: symbol-drift 8s ease-in-out infinite;
+        }
+        .hero-symbol-one {
+            top: 17%;
+            right: 12%;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+        }
+        .hero-symbol-two {
+            right: 25%;
+            bottom: 15%;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            animation-delay: -2s;
+        }
+        .hero-symbol-three {
+            top: 23%;
+            right: 38%;
+            font-size: clamp(1rem, 2vw, 1.6rem);
+            animation-delay: -4s;
+        }
+        .hero-symbol-four {
+            right: 7%;
+            bottom: 23%;
+            font-size: 3rem;
+            animation-delay: -1s;
+        }
+        .hero-badge,
+        .hero-title,
+        .hero-description,
+        .hero-actions {
+            opacity: 0;
+            animation: hero-content-in 0.8s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+        }
+        .hero-badge { 
+            animation-delay: 0.12s; 
+        }
+        .hero-title { 
+            animation-delay: 0.28s; 
+        }
+        .hero-description { 
+            animation-delay: 0.44s; 
+        }
+        .hero-actions { 
+            animation-delay: 0.6s; 
+        }
+        .hero-actions a {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+        .hero-actions a:hover {
+            transform: translateY(-4px);
+        }
+        @keyframes hero-content-in {
+            from { opacity: 0; 
+                transform: translateY(24px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        @keyframes equation-float {
+            0%, 100% { 
+                transform: translate3d(0, 0, 0) rotate(-4deg); 
+            }
+            50% { 
+                transform: translate3d(0, -18px, 0) rotate(2deg); 
+            }
+        }
+        @keyframes symbol-drift {
+            0%, 100% { 
+                transform: translate3d(0, 0, 0) rotate(0deg); 
+            }
+            50% { 
+                transform: translate3d(10px, -18px, 0) rotate(9deg); 
+            }
+        }
+        @keyframes hero-glow-drift {
+            from { 
+                transform: translate3d(-18px, -8px, 0) scale(0.92); 
+            }
+            to { 
+                transform: translate3d(22px, 18px, 0) scale(1.12); 
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-glow,
+            .hero-equation,
+            .hero-symbol,
+            .hero-badge,
+            .hero-title,
+            .hero-description,
+            .hero-actions {
+                animation: none !important;
+                opacity: 1;
+                transform: none;
+            }
+            .hero-actions a { 
+                transition: none; 
+            }
+        }
+</style>
+
+    <style id="custom-forest-editorial-design">
+        :root {
+            --site-ink: #18352f;
+            --site-green: #245b4b;
+            --site-mint: #dcebe2;
+            --site-cream: #f7f5ef;
+            --site-line: #e4e0d5;
+        }
+        body {
+            background: #f7f5ef !important;
+            color: #263b35;
+        }
+        ::selection { background: #c8dfd1; color: #18352f; }
+        .site-header { position: relative; box-shadow: 0 4px 18px rgba(24,53,47,.06); }
+        .site-nav-row {
+            min-height: 86px;
+            display: grid;
+            grid-template-columns: 76px minmax(0,1fr) 76px;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        .logo-placeholder {
+            width: 66px; height: 56px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: #547568; font-size: 10px; font-weight: 800; letter-spacing: .08em;
+        } 
+        .logo-placeholder img {
+            width: auto; height: auto;
+        }
+        .site-nav-row nav { justify-self: center; }
+        .site-nav-row nav a::after { background: #39745f; }
+        .chapter-cover {
+            color: #fff;
+            background:
+                radial-gradient(ellipse at 12% 10%, rgba(213,231,211,.20), transparent 30%),
+                radial-gradient(ellipse at 88% 90%, rgba(198,153,104,.20), transparent 34%),
+                linear-gradient(125deg, #173b34 0%, #245b4b 52%, #356c58 100%);
+            min-height: 430px;
+            display: flex; align-items: center;
+        }
+        .cover-orb {
+            position: absolute; border: 1px solid rgba(255,255,255,.13);
+            border-radius: 50%; pointer-events: none;
+        }
+        .cover-orb-a { width: 390px; height: 390px; right: -95px; top: -180px; box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 75px rgba(255,255,255,.02); }
+        .cover-orb-b { width: 240px; height: 240px; left: -100px; bottom: -130px; }
+        .cover-kicker { color: #d5e6d8; font-size: .75rem; font-weight: 800; letter-spacing: .24em; margin-bottom: 1.25rem; }
+        .cover-title {
+            font-family: 'Lora', Georgia, serif;
+            font-size: clamp(2.8rem, 7.2vw, 5.7rem);
+            line-height: 1.12; font-weight: 700; letter-spacing: -.045em;
+            text-shadow: 0 5px 24px rgba(0,0,0,.13);
+        }
+        .cover-title span { color: #e6c99e; }
+        .cover-rule { width: 76px; height: 3px; border-radius: 10px; background: #d6b889; margin: 1.8rem auto 1.35rem; }
+        .cover-subtitle { font-family: 'Lora', Georgia, serif; font-size: clamp(1.3rem, 3vw, 2rem); color: #fff; font-weight: 600; }
+        .cover-description { color: #d7e5dd; font-size: .98rem; line-height: 1.8; max-width: 660px; margin: 1rem auto 0; }
+        .cover-bottom-line { position: absolute; bottom: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg,#c9a878,#e9d8b8,#c9a878); }
+        main { padding-top: 4rem !important; }
+        main > section:not(:first-child)::before {
+            background: linear-gradient(90deg,transparent,#e0d9ca 20%,#a9c1b2 50%,#e0d9ca 80%,transparent) !important;
+        }
+        main .bg-white.rounded-2xl, main .bg-white.rounded-xl,
+        main .bg-slate-50.rounded-xl, main .bg-slate-50.rounded-2xl {
+            border-color: #e5e0d5 !important;
+            box-shadow: 0 8px 26px rgba(35,55,45,.045);
+        }
+        main .bg-white.rounded-2xl:hover { border-color: #b8cfc0 !important; box-shadow: 0 16px 34px rgba(35,55,45,.075); }
+        .text-brand-600, .text-brand-700, .text-indigo-600 { color: #28614f !important; }
+        .bg-brand-600, .bg-brand-700 { background-color: #28614f !important; }
+        .bg-brand-50 { background-color: #edf4ee !important; }
+        .border-brand-600 { border-color: #28614f !important; }
+        .site-footer { background: linear-gradient(120deg,#173b34,#245b4b) !important; color: #dce9df; }
+        .back-to-top { color: #245b4b; border-color: #c5d7ca; }
+        .back-to-top:hover { background: #edf4ee; }
+        .section-heading { border-bottom: 1px solid #ddd8cb; padding-bottom: 1.25rem; }
+        .creator-card {
+            display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+            gap: 2rem; padding: clamp(1rem,3vw,2rem);
+            border: 1px solid #e3ded2; border-radius: 24px;
+            background: #fff; box-shadow: 0 12px 34px rgba(35,55,45,.06);
+        }
+        .creator-photo-frame {
+            aspect-ratio: 16 / 9; width: 100%; align-self: start;
+            border-radius: 18px; overflow: hidden;
+            background: #edf2eb; border: 1px dashed #9bb5a5;
+        }
+        .creator-photo-placeholder {
+            width: 100%; height: 100%; min-height: 190px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            gap: .45rem; color: #557568;
+            background: linear-gradient(135deg,#eef4ed,#e2ece3);
+        }
+        .creator-photo-placeholder img {height: auto; width: auto;}
+        .photo-icon { font-size: 2.3rem; line-height: 1; }
+        .creator-info h3 { font-family: 'Lora', Georgia, serif; font-size: 1.45rem; font-weight: 700; color: #1e4036; margin-bottom: 1.1rem; }
+        .creator-info-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+        .creator-field {
+            min-width: 0; display: flex; flex-direction: column; gap: .35rem;
+            padding: .8rem .9rem; border-radius: 12px;
+            background: #f7f7f2; border: 1px solid #ece9df;
+        }
+        .creator-field span { color: #668073; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+        .creator-field strong { color: #43594f; font-size: .85rem; font-weight: 500; overflow-wrap: anywhere; }
+        @media (max-width: 1023px) {
+            .site-nav-row { grid-template-columns: 60px 1fr 60px; }
+            .site-nav-row .logo-placeholder { width: 56px; height: 48px; }
+        }
+        @media (max-width: 767px) {
+            .site-nav-row { min-height: 72px; grid-template-columns: 52px 1fr 52px auto; gap: .45rem; }
+            .site-nav-row .logo-placeholder { width: 48px; height: 42px; font-size: 8px; border-radius: 9px; }
+            .chapter-cover { min-height: 390px; }
+            .chapter-cover .max-w-7xl { padding-top: 4rem; padding-bottom: 4rem; }
+            .cover-kicker { font-size: .63rem; letter-spacing: .16em; }
+            .cover-description { font-size: .88rem; }
+            .creator-card { grid-template-columns: 1fr; gap: 1.4rem; }
+            .creator-photo-frame { max-width: 100%; }
+            .creator-info-grid { grid-template-columns: 1fr; }
+            main { padding-top: 2.5rem !important; }
+        }
+    </style>
+
+
+    <style id="responsive-creator-footer-update">
+        /* Creator portrait and QR placeholders */
+        .creator-photo-frame { aspect-ratio: 3 / 4 !important; width: min(100%, 390px); }
+        .creator-photo-placeholder { min-height: 0; height: 100%; }
+        .qr-download-panel {
+            display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+            padding: clamp(1.1rem, 3vw, 2rem); border: 1px solid #d8e4d9;
+            border-radius: 22px; background: linear-gradient(120deg,#f7faf5,#edf4ed);
+        }
+        .qr-download-copy { min-width: 0; }
+        .qr-eyebrow {
+            display: inline-block; margin-bottom: .55rem; color: #47745f;
+            font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+        }
+        .qr-download-copy h3 {
+            margin: 0 0 .5rem; color: #1e4036; font-family: 'Lora', Georgia, serif;
+            font-size: clamp(1.15rem,2.5vw,1.55rem); font-weight: 700;
+        }
+        .qr-download-copy p { max-width: 42rem; margin: 0; color: #53665b; line-height: 1.7; }
+        .qr-placeholder {
+            flex: 0 0 auto; width: clamp(132px,20vw,190px); aspect-ratio: 1 / 1;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .35rem;
+            border: 2px dashed #91ad98; border-radius: 14px; background: #fff; color: #557568;
+        }
+        .qr-symbol { font-size: 3.2rem; line-height: 1; }
+        .qr-placeholder strong { color: #315b4c; font-size: .9rem; letter-spacing: .12em; }
+        .qr-placeholder span:last-child { font-size: .65rem; text-transform: uppercase; letter-spacing: .1em; }
+        /* Footer: logo — school name — logo, with creator credit at far right */
+        .site-footer { background: #173d32 !important; }
+        .footer-inner {
+            width: min(100% - 2rem, 1280px); min-height: 112px; margin: 0 auto;
+            display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 1.5rem;
+            padding: 1.25rem 0;
+        }
+        .footer-brand-row { display: flex; align-items: center; justify-content: center; gap: clamp(.65rem,2vw,1.5rem); min-width: 0; }
+        .footer-logo-placeholder {
+            width: clamp(48px,6vw,66px); aspect-ratio: 1 / 1; flex: 0 0 auto;
+            display: grid; place-items: center; border: 1px dashed rgba(255,255,255,.65);
+            border-radius: 12px; color: rgba(255,255,255,.78); font-size: .62rem; letter-spacing: .08em;
+        }
+        .footer-school-name {
+            color: #fff; text-align: center; font-weight: 750;
+            font-size: clamp(.9rem,2vw,1.35rem); line-height: 1.35;
+        }
+        .footer-credit { color: #d4e4d9; text-align: right; white-space: nowrap; font-size: .82rem; }
+        .footer-credit strong { color: #fff; }
+        /* Keep the layout usable on phones, tablets and narrow browser windows */
+        img, video, canvas, svg { max-width: 100%; }
+        .math-expr, .example-body { overflow-wrap: anywhere; }
+        @media (max-width: 900px) {
+            .footer-inner { grid-template-columns: 1fr; gap: .9rem; }
+            .footer-credit { text-align: center; white-space: normal; }
+        }
+        @media (max-width: 640px) {
+            .creator-card { grid-template-columns: 1fr !important; }
+            .creator-photo-frame { width: min(100%, 320px); margin: 0 auto; }
+            .creator-info-grid { grid-template-columns: 1fr !important; }
+            .qr-download-panel { flex-direction: column; align-items: stretch; text-align: center; }
+            .qr-placeholder { width: min(58vw,180px); margin: 0 auto; }
+            .footer-brand-row { gap: .55rem; }
+            .footer-school-name { max-width: 58%; }
+            main { overflow-wrap: break-word; }
+            .example-toggle { padding-left: 1rem !important; padding-right: 1rem !important; }
+            .example-body { padding-left: 1rem !important; padding-right: 1rem !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- Main Navigation -->
+    <header class="site-header z-50 bg-white border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="site-nav-row">
+                <div class="logo-placeholder" aria-label="Left logo placeholder"><img src="IMG_7096.png" style="width: auto; height: auto;"></div>
+                <nav class="hidden lg:flex items-center justify-center flex-wrap gap-1">
+                    <a href="#section-2-1" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 transition">2.1 Pascal's Triangle</a>
+                    <a href="#section-2-2" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 transition">2.2 Binomial Theorem</a>
+                    <a href="#worked-examples" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 transition">Worked Examples</a>
+                    <a href="#interactive-lab" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 transition">Interactive Lab</a>
+                    <a href="#exercise-2-1" class="px-3 py-2 rounded-lg text-sm font-semibold text-emerald-800 hover:bg-emerald-50 transition">Exercise 2.1</a>
+                    <a href="#about-creator" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 transition">About Creator</a>
+                </nav>
+                <div class="logo-placeholder" aria-label="Right logo placeholder"><img src="IMG_7587.png" style="width: auto; height: auto;"> </div>
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-emerald-50 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-stone-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="#section-2-1" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50">2.1 Binomial Expansion & Pascal's Triangle</a>
+            <a href="#section-2-2" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50">2.2 The Binomial Theorem & Combinatorics</a>
+            <a href="#worked-examples" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50">Worked Examples (1–7)</a>
+            <a href="#interactive-lab" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50">Interactive Expansion & Term Calculator</a>
+            <a href="#exercise-2-1" class="block px-3 py-2 rounded-lg text-base font-medium text-emerald-800 hover:bg-emerald-50">Exercise 2.1 Practice</a>
+                    <a href="#about-creator" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50">About Creator</a>
+        </div>
+    </header>
+
+    <!-- Chapter Cover -->
+    <section class="chapter-cover relative overflow-hidden">
+        <div class="cover-orb cover-orb-a" aria-hidden="true"></div>
+        <div class="cover-orb cover-orb-b" aria-hidden="true"></div>
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 relative z-10">
+            <div class="max-w-5xl mx-auto text-center">
+                <p class="cover-kicker">MATHEMATICS • LEARNING RESOURCE</p>
+                <h2 class="cover-title">Grade 11 Mathematics<br><span>Chapter 2</span></h2>
+                <div class="cover-rule"></div>
+                <p class="cover-subtitle">The Binomial Theorem</p>
+                <p class="cover-description">
+                    Explore binomial expansion, Pascal's Triangle, combinatorial coefficients, worked examples and practice exercises.
+                </p>
+            </div>
+        </div>
+        <div class="cover-bottom-line" aria-hidden="true"></div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- SECTION 2.1: BINOMIAL EXPANSION & PASCAL'S TRIANGLE -->
+        <section id="section-2-1" class="scroll-mt-24 space-y-10">
+            <div class="border-b border-slate-200 pb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Section 2.1</span>
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1">Binomial Expansion &amp; Pascal's Triangle</h2>
+            </div>
+
+            <!-- Powers of (x + y) and Key Observations -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Expansions Table -->
+                <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Powers of <span class="math-expr">(x + y)</span></h3>
+                    <p class="text-sm text-slate-600 mb-5">We can express the first five positive integer powers of <span class="math-expr">(x + y)</span> as follows:</p>
+                    
+                    <div class="space-y-3 bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200/80 math-expr text-sm sm:text-base overflow-x-auto">
+                        <div class="flex items-baseline whitespace-nowrap">
+                            <span class="w-20 font-semibold text-brand-700">(x + y)<sup>1</sup></span>
+                            <span class="mx-2 text-slate-400">=</span>
+                            <span>x + y</span>
+                        </div>
+                        <div class="flex items-baseline whitespace-nowrap">
+                            <span class="w-20 font-semibold text-brand-700">(x + y)<sup>2</sup></span>
+                            <span class="mx-2 text-slate-400">=</span>
+                            <span>x<sup>2</sup> + 2xy + y<sup>2</sup></span>
+                        </div>
+                        <div class="flex items-baseline whitespace-nowrap">
+                            <span class="w-20 font-semibold text-brand-700">(x + y)<sup>3</sup></span>
+                            <span class="mx-2 text-slate-400">=</span>
+                            <span>x<sup>3</sup> + 3x<sup>2</sup>y + 3xy<sup>2</sup> + y<sup>3</sup></span>
+                        </div>
+                        <div class="flex items-baseline whitespace-nowrap">
+                            <span class="w-20 font-semibold text-brand-700">(x + y)<sup>4</sup></span>
+                            <span class="mx-2 text-slate-400">=</span>
+                            <span>x<sup>4</sup> + 4x<sup>3</sup>y + 6x<sup>2</sup>y<sup>2</sup> + 4xy<sup>3</sup> + y<sup>4</sup></span>
+                        </div>
+                        <div class="flex items-baseline whitespace-nowrap">
+                            <span class="w-20 font-semibold text-brand-700">(x + y)<sup>5</sup></span>
+                            <span class="mx-2 text-slate-400">=</span>
+                            <span>x<sup>5</sup> + 5x<sup>4</sup>y + 10x<sup>3</sup>y<sup>2</sup> + 10x<sup>2</sup>y<sup>3</sup> + 5xy<sup>4</sup> + y<sup>5</sup></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Key Facts -->
+                <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Four Key Facts in Binomial Expansions</h3>
+                        <p class="text-sm text-slate-600 mb-5">From the expansions above, we observe four fundamental properties:</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start space-x-3">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center mt-0.5">1</span>
+                                <p class="text-sm sm:text-base text-slate-700">If the power of the binomial is <span class="math-expr font-semibold">n</span>, there are <span class="math-expr font-semibold text-brand-700">n + 1</span> terms.</p>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center mt-0.5">2</span>
+                                <p class="text-sm sm:text-base text-slate-700">The sum of the powers of <span class="math-expr font-semibold">x</span> and <span class="math-expr font-semibold">y</span> in each term is equal to the power <span class="math-expr font-semibold">n</span> of the binomial.</p>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center mt-0.5">3</span>
+                                <p class="text-sm sm:text-base text-slate-700">The power of <span class="math-expr font-semibold">x</span> decreases by 1 in each consecutive term while the power of <span class="math-expr font-semibold">y</span> increases by 1 in each consecutive term.</p>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center mt-0.5">4</span>
+                                <p class="text-sm sm:text-base text-slate-700">From the expansions of powers of <span class="math-expr font-semibold">(x + y)</span>, the numerical coefficients form a symmetrical triangular pattern known as <strong>Pascal's Triangle</strong>.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500">
+                        In honour of the great French mathematician, <strong>Blaise Pascal (1623–1662)</strong>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Pascal's Triangle Explorer -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-semibold mb-1">Interactive Visualizer</span>
+                        <h3 class="text-xl font-bold text-slate-900">Pascal's Triangle Explorer</h3>
+                        <p class="text-sm text-slate-600 mt-1">
+                            In each row, the outer terms are always <strong class="text-slate-800">1</strong> and each inner term is obtained by <strong class="text-brand-700">adding the two values directly above it</strong>. Hover over any inner coefficient to highlight its parent terms!
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200">
+                        <label for="pascal-rows-slider" class="text-xs font-semibold text-slate-700 whitespace-nowrap">Max Power (n): <span id="pascal-max-val" class="text-brand-600 font-bold text-sm">5</span></label>
+                        <input id="pascal-rows-slider" type="range" min="1" max="10" value="5" class="w-28 sm:w-36 accent-brand-600 cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- Triangle Container -->
+                <div class="overflow-x-auto pb-4">
+                    <div id="pascal-triangle-container" class="min-w-[540px] flex flex-col items-center space-y-2 py-4 bg-slate-50/70 rounded-xl border border-slate-200/80 px-4">
+                        <!-- Dynamically rendered by JS -->
+                    </div>
+                </div>
+                <div id="pascal-hover-info" class="mt-3 text-center text-xs sm:text-sm font-medium text-slate-600 min-h-[1.5rem]">
+                    Hover over any number in the triangle to inspect its binomial expansion row and parent sum.
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2.2: THE BINOMIAL THEOREM & COMBINATORICS         -->
+        <section id="section-2-2" class="scroll-mt-24 space-y-10">
+            <div class="border-b border-slate-200 pb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Section 2.2</span>
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1">The Binomial Theorem &amp; Combinatorial Coefficients</h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-4xl">
+                    Pascal's triangle is useful only for small powers. For binomial expressions with large powers, extending the triangle requires too much work. Instead, using the binomial theorem with <strong>combinatorial coefficients</strong> (<span class="math-expr"><span class="comb-pre">n</span>C<span class="comb-sub">r</span></span>) is far more efficient.
+                </p>
+            </div>
+
+            <!-- Combinatorial Coefficients & Set Subsets -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Set Subsets Table -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Subsets &amp; <span class="math-expr"><span class="comb-pre">n</span>C<span class="comb-sub">r</span></span></h3>
+                    <p class="text-sm text-slate-600 mb-4">
+                        The numbers <span class="math-expr font-semibold"><span class="comb-pre">n</span>C<span class="comb-sub">r</span></span> count the number of <span class="math-expr">r</span>-element subsets of an <span class="math-expr">n</span>-element set. Consider <span class="math-expr font-semibold">X = {a, b, c, d}</span>:
+                    </p>
+                    <div class="overflow-hidden rounded-xl border border-slate-200">
+                        <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+                            <thead class="bg-slate-100 text-slate-700 font-semibold">
+                                <tr>
+                                    <th class="px-3 py-2.5 text-left">Subsets of X</th>
+                                    <th class="px-3 py-2.5 text-right whitespace-nowrap">Count</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white math-expr">
+                                <tr>
+                                    <td class="px-3 py-2">&empty; (0 elements)</td>
+                                    <td class="px-3 py-2 text-right font-semibold text-brand-700"><span class="comb-pre">4</span>C<span class="comb-sub">0</span> = 1</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2">{a}, {b}, {c}, {d}</td>
+                                    <td class="px-3 py-2 text-right font-semibold text-brand-700"><span class="comb-pre">4</span>C<span class="comb-sub">1</span> = 4</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2">{a,b}, {a,c}, {a,d}, {b,c}, {b,d}, {c,d}</td>
+                                    <td class="px-3 py-2 text-right font-semibold text-brand-700"><span class="comb-pre">4</span>C<span class="comb-sub">2</span> = 6</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2">{a,b,c}, {a,b,d}, {a,c,d}, {b,c,d}</td>
+                                    <td class="px-3 py-2 text-right font-semibold text-brand-700"><span class="comb-pre">4</span>C<span class="comb-sub">3</span> = 4</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2">{a, b, c, d}</td>
+                                    <td class="px-3 py-2 text-right font-semibold text-brand-700"><span class="comb-pre">4</span>C<span class="comb-sub">4</span> = 1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Definition & Numerical Examples -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Definition of <span class="math-expr"><span class="comb-pre">n</span>C<span class="comb-sub">r</span></span></h3>
+                    <p class="text-sm text-slate-600 mb-4">For any integers <span class="math-expr">n</span> and <span class="math-expr">r</span> where <span class="math-expr">0 &le; r &le; n</span>, we define:</p>
+                    
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 math-expr text-sm sm:text-base space-y-3 mb-5 overflow-x-auto">
+                        <div class="flex flex-wrap gap-6">
+                            <span><span class="comb-pre">n</span>C<span class="comb-sub">0</span> = 1</span>
+                            <span><span class="comb-pre">n</span>C<span class="comb-sub">n</span> = 1</span>
+                            <span><span class="comb-pre">n</span>C<span class="comb-sub">1</span> = n</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-6">
+                            <div>
+                                <span class="comb-pre">n</span>C<span class="comb-sub">2</span> = 
+                                <span class="frac"><span class="frac-num">n(n &minus; 1)</span><span class="frac-den">1 &middot; 2</span></span>
+                            </div>
+                            <div>
+                                <span class="comb-pre">n</span>C<span class="comb-sub">3</span> = 
+                                <span class="frac"><span class="frac-num">n(n &minus; 1)(n &minus; 2)</span><span class="frac-den">1 &middot; 2 &middot; 3</span></span>
+                            </div>
+                        </div>
+                        <div class="pt-1 border-t border-slate-200/70 whitespace-nowrap">
+                            <span class="comb-pre">n</span>C<span class="comb-sub">r</span> = 
+                            <span class="frac"><span class="frac-num">n(n &minus; 1)(n &minus; 2)&hellip;(n &minus; (r &minus; 1))</span><span class="frac-den">1 &middot; 2 &middot; 3 &hellip; r</span></span> = 
+                            <span class="frac"><span class="frac-num">n(n &minus; 1)(n &minus; 2)&hellip;(n &minus; r + 1)</span><span class="frac-den">1 &middot; 2 &middot; 3 &hellip; r</span></span>
+                        </div>
+                    </div>
+
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Textbook Numerical Illustrations</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm math-expr bg-brand-50/50 p-3.5 rounded-xl border border-brand-100">
+                        <div><strong>(i)</strong> <span class="comb-pre">4</span>C<span class="comb-sub">0</span> = 1, <span class="comb-pre">5</span>C<span class="comb-sub">0</span> = 1, <span class="comb-pre">7</span>C<span class="comb-sub">0</span> = 1, <span class="comb-pre">10</span>C<span class="comb-sub">0</span> = 1</div>
+                        <div><strong>(ii)</strong> <span class="comb-pre">3</span>C<span class="comb-sub">3</span> = 1, <span class="comb-pre">4</span>C<span class="comb-sub">4</span> = 1, <span class="comb-pre">8</span>C<span class="comb-sub">8</span> = 1, <span class="comb-pre">13</span>C<span class="comb-sub">13</span> = 1</div>
+                        <div><strong>(iii)</strong> <span class="comb-pre">4</span>C<span class="comb-sub">1</span> = 4, <span class="comb-pre">5</span>C<span class="comb-sub">1</span> = 5, <span class="comb-pre">9</span>C<span class="comb-sub">1</span> = 9, <span class="comb-pre">12</span>C<span class="comb-sub">1</span> = 12</div>
+                        <div><strong>(iv)</strong> <span class="comb-pre">4</span>C<span class="comb-sub">2</span> = <span class="frac"><span class="frac-num">4&middot;3</span><span class="frac-den">1&middot;2</span></span> = 6, <span class="comb-pre">7</span>C<span class="comb-sub">3</span> = <span class="frac"><span class="frac-num">7&middot;6&middot;5</span><span class="frac-den">1&middot;2&middot;3</span></span> = 35, <span class="comb-pre">9</span>C<span class="comb-sub">3</span> = <span class="frac"><span class="frac-num">9&middot;8&middot;7</span><span class="frac-den">1&middot;2&middot;3</span></span> = 84</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theorem 2.1 Box + Collapsible Proof -->
+            <div class="bg-white rounded-2xl border-2 border-brand-600/20 shadow-md overflow-hidden">
+                <div class="bg-brand-600 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="px-2.5 py-0.5 rounded bg-white/20 text-xs font-bold uppercase tracking-wider">Theorem 2.1</span>
+                        <h3 class="text-lg font-serif font-bold">The Binomial Theorem</h3>
+                    </div>
+                    <span class="text-xs text-brand-100">For any x, y and positive integer n</span>
+                </div>
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="bg-brand-50/70 border border-brand-200 rounded-xl p-5 text-center overflow-x-auto">
+                        <p class="math-expr text-base sm:text-xl font-semibold text-slate-900 whitespace-nowrap">
+                            (x + y)<sup>n</sup> = <span class="comb-pre">n</span>C<span class="comb-sub">0</span>x<sup>n</sup>y<sup>0</sup> + <span class="comb-pre">n</span>C<span class="comb-sub">1</span>x<sup>n&minus;1</sup>y + &hellip; + <span class="comb-pre">n</span>C<span class="comb-sub">r</span>x<sup>n&minus;r</sup>y<sup>r</sup> + &hellip; + <span class="comb-pre">n</span>C<span class="comb-sub">n</span>x<sup>0</sup>y<sup>n</sup>
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-100 pt-4">
+                        <p class="text-sm text-slate-600">
+                            The coefficients of successive terms <span class="math-expr font-semibold"><span class="comb-pre">n</span>C<span class="comb-sub">0</span>, <span class="comb-pre">n</span>C<span class="comb-sub">1</span>, &hellip;, <span class="comb-pre">n</span>C<span class="comb-sub">n</span></span> are called <strong>binomial coefficients</strong>.
+                        </p>
+                        <button id="toggle-theorem-proof" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition whitespace-nowrap">
+                            <span>Show Combinatorial Proof</span>
+                            <svg id="theorem-proof-icon" class="w-4 h-4 ml-1.5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                    </div>
+
+                    <!-- Collapsible Proof -->
+                    <div id="theorem-proof-content" class="hidden bg-slate-50 rounded-xl p-5 sm:p-6 border border-slate-200 text-sm text-slate-700 space-y-3 leading-relaxed">
+                        <p class="font-serif italic font-semibold text-slate-900">Proof:</p>
+                        <p>
+                            The left-hand side represents the product of <span class="math-expr">n</span> copies of <span class="math-expr">(x + y)</span>:
+                        </p>
+                        <div class="text-center math-expr py-2 font-medium text-slate-900">
+                            (x + y)<sup>n</sup> = <span class="underline decoration-slate-400">(x + y)(x + y)&hellip;(x + y)</span> <span class="text-xs text-slate-500 block mt-1">(n factors)</span>
+                        </div>
+                        <p>
+                            When expanding this expression, each term is of the form <span class="math-expr">x<sup>n&minus;k</sup>y<sup>k</sup></span> for some <span class="math-expr">k = 0, 1, 2, &hellip;, n</span>, representing how many times <span class="math-expr">y</span> was chosen from the <span class="math-expr">n</span> factors (with <span class="math-expr">x</span> chosen from the remaining <span class="math-expr">n &minus; k</span> factors).
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>We get <span class="math-expr">x<sup>n</sup></span> by choosing <span class="math-expr">x</span> from every factor (<span class="math-expr">y</span> chosen 0 times): <span class="math-expr font-semibold"><span class="comb-pre">n</span>C<span class="comb-sub">0</span>x<sup>n</sup>y<sup>0</sup></span>.</li>
+                            <li>We get <span class="math-expr">x<sup>n&minus;1</sup>y</span> by choosing <span class="math-expr">y</span> from 1 factor and <span class="math-expr">x</span> from <span class="math-expr">n &minus; 1</span> factors: <span class="math-expr font-semibold"><span class="comb-pre">n</span>C<span class="comb-sub">1</span>x<sup>n&minus;1</sup>y</span>.</li>
+                            <li>In general, for <span class="math-expr">0 &le; r &le; n</span>, choosing <span class="math-expr">y</span> from <span class="math-expr">r</span> of the <span class="math-expr">n</span> factors gives <span class="math-expr font-semibold"><span class="comb-pre">n</span>C<span class="comb-sub">r</span>x<sup>n&minus;r</sup>y<sup>r</sup></span>.</li>
+                            <li>We get <span class="math-expr">y<sup>n</sup></span> by choosing <span class="math-expr">y</span> from all <span class="math-expr">n</span> factors: <span class="math-expr font-semibold"><span class="comb-pre">n</span>C<span class="comb-sub">n</span>x<sup>0</sup>y<sup>n</sup></span>.</li>
+                        </ul>
+                        <p class="pt-1 font-medium text-slate-900">
+                            Hence, <span class="math-expr">(x + y)<sup>n</sup> = <span class="comb-pre">n</span>C<span class="comb-sub">0</span>x<sup>n</sup>y<sup>0</sup> + <span class="comb-pre">n</span>C<span class="comb-sub">1</span>x<sup>n&minus;1</sup>y + &hellip; + <span class="comb-pre">n</span>C<span class="comb-sub">r</span>x<sup>n&minus;r</sup>y<sup>r</sup> + &hellip; + <span class="comb-pre">n</span>C<span class="comb-sub">n</span>x<sup>0</sup>y<sup>n</sup></span>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Special Case, Notes, Corollary 2.2 & General Term -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Special Case & General Term -->
+                <div class="space-y-6">
+                    <!-- Special Case -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Special Case</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1 mb-3">Expansion of <span class="math-expr">(1 + x)<sup>n</sup></span></h3>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 math-expr text-sm sm:text-base font-medium text-center overflow-x-auto">
+                            (1 + x)<sup>n</sup> = 1 + <span class="comb-pre">n</span>C<span class="comb-sub">1</span>x + <span class="comb-pre">n</span>C<span class="comb-sub">2</span>x<sup>2</sup> + <span class="comb-pre">n</span>C<span class="comb-sub">3</span>x<sup>3</sup> + &hellip; + <span class="comb-pre">n</span>C<span class="comb-sub">n&minus;1</span>x<sup>n&minus;1</sup> + x<sup>n</sup>
+                        </div>
+                    </div>
+
+                    <!-- General Term Card -->
+                    <div class="bg-gradient-to-br from-brand-700 to-indigo-800 text-white rounded-2xl shadow-md p-6">
+                        <span class="px-2.5 py-0.5 rounded bg-white/15 text-xs font-bold uppercase tracking-wider">Key Formula</span>
+                        <h3 class="text-xl font-serif font-bold mt-2 mb-2">The General Term</h3>
+                        <p class="text-sm text-brand-100 mb-4">
+                            The general term is used to find out any specific term in the expansion of <span class="math-expr">(x + y)<sup>n</sup></span> without expanding the entire expression:
+                        </p>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 text-center math-expr text-base sm:text-lg font-bold">
+                            the (r + 1)<sup>th</sup> term = <span class="comb-pre">n</span>C<span class="comb-sub">r</span> x<sup>n&minus;r</sup> y<sup>r</sup>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Note & Corollary 2.2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Properties &amp; Symmetry</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1 mb-3">Important Notes &amp; Corollary 2.2</h3>
+                        <p class="text-sm text-slate-600 mb-3">Consider the expansion of <span class="math-expr">(x + y)<sup>n</sup></span> where <span class="math-expr">n</span> is a positive integer:</p>
+                        <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-700 mb-4">
+                            <li>The binomial coefficients are all <strong>integers</strong>.</li>
+                            <li>The coefficients of terms equidistant from the beginning and end of the expansion are <strong>equal</strong>:
+                                <div class="mt-2 bg-slate-50 p-3 rounded-lg border border-slate-200/80 math-expr text-xs sm:text-sm space-y-1">
+                                    <div><span class="comb-pre">n</span>C<span class="comb-sub">0</span> = <span class="comb-pre">n</span>C<span class="comb-sub">n</span> = 1</div>
+                                    <div><span class="comb-pre">n</span>C<span class="comb-sub">1</span> = <span class="comb-pre">n</span>C<span class="comb-sub">n&minus;1</span> = n</div>
+                                    <div><span class="comb-pre">n</span>C<span class="comb-sub">r</span> = <span class="comb-pre">n</span>C<span class="comb-sub">n&minus;r</span></div>
+                                </div>
+                            </li>
+                        </ol>
+
+                        <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-4">
+                            <h4 class="text-sm font-bold text-slate-900">Corollary 2.2</h4>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                                For any integers <span class="math-expr">n</span> and <span class="math-expr">r</span>, <span class="math-expr">0 &le; r &le; n</span>, <span class="math-expr font-bold text-brand-700"><span class="comb-pre">n</span>C<span class="comb-sub">r</span> = <span class="comb-pre">n</span>C<span class="comb-sub">n&minus;r</span></span>.
+                            </p>
+                            <p class="text-xs text-slate-600 mt-1.5">
+                                <em>Combinatorial meaning:</em> The number of <span class="math-expr">r</span>-element subsets of an <span class="math-expr">n</span>-element set is equal to the number of <span class="math-expr">(n &minus; r)</span>-element subsets (e.g., <span class="math-expr"><span class="comb-pre">7</span>C<span class="comb-sub">5</span> = <span class="comb-pre">7</span>C<span class="comb-sub">2</span></span>, <span class="math-expr"><span class="comb-pre">13</span>C<span class="comb-sub">10</span> = <span class="comb-pre">13</span>C<span class="comb-sub">3</span></span>).
+                            </p>
+                        </div>
+                    </div>
+
+                    <button id="toggle-corollary-proof" class="mt-4 w-full py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition">
+                        Toggle Algebraic Proof of Corollary 2.2
+                    </button>
+                    <div id="corollary-proof-content" class="hidden mt-3 p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs math-expr overflow-x-auto space-y-2">
+                        <div>
+                            <span class="comb-pre">n</span>C<span class="comb-sub">r</span> = <span class="frac"><span class="frac-num">n(n &minus; 1)(n &minus; 2)&hellip;(n &minus; r + 1)</span><span class="frac-den">1 &middot; 2 &middot; 3 &hellip; r</span></span>
+                        </div>
+                        <div>
+                            <span class="comb-pre">n</span>C<span class="comb-sub">n&minus;r</span> = <span class="frac"><span class="frac-num">n(n &minus; 1)(n &minus; 2)&hellip;(r + 1)</span><span class="frac-den">1 &middot; 2 &middot; 3 &hellip; (n &minus; r)</span></span>
+                        </div>
+                        <div class="pt-1 border-t border-slate-200">
+                            Dividing <span class="comb-pre">n</span>C<span class="comb-sub">r</span> by <span class="comb-pre">n</span>C<span class="comb-sub">n&minus;r</span> cancels common factors <span class="frac"><span class="frac-num">1&middot;2&middot;3&hellip;n</span><span class="frac-den">1&middot;2&middot;3&hellip;n</span></span> = 1 &there4; <span class="comb-pre">n</span>C<span class="comb-sub">r</span> = <span class="comb-pre">n</span>C<span class="comb-sub">n&minus;r</span>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKED EXAMPLES (EXAMPLES 1, 3, 4, 5, 6, 7)               -->
+        <section id="worked-examples" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-200 pb-4 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Textbook Solutions</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1">Worked Examples (Examples 1 – 7)</h2>
+                </div>
+                <div class="flex space-x-2">
+                    <button id="expand-all-examples" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">Expand All</button>
+                    <button id="collapse-all-examples" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">Collapse All</button>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Example 1 -->
+                <div class="example-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="example-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 rounded bg-brand-100 text-brand-700 text-xs font-bold mr-2">Example 1</span>
+                            <span class="font-semibold text-slate-900 text-sm sm:text-base">Write down and simplify the expansions: <span class="math-expr">(i) (1 + 2x)<sup>4</sup></span>, <span class="math-expr">(ii) (2 &minus; x)<sup>5</sup></span>, <span class="math-expr">(iii) (x + <span class="frac"><span class="frac-num">2</span><span class="frac-den">x</span></span>)<sup>5</sup></span></span>
+                        </div>
+                        <svg class="w-5 h-5 text-slate-400 flex-shrink-0 transform rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="example-body px-6 pb-6 pt-2 border-t border-slate-100 space-y-5 text-sm sm:text-base math-expr overflow-x-auto">
+                        <!-- Part (i) -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+                            <p class="font-sans font-bold text-xs uppercase tracking-wider text-brand-700 mb-2">Solution (i)</p>
+                            <div class="space-y-1.5 whitespace-nowrap">
+                                <div>(1 + 2x)<sup>4</sup> = (1)<sup>4</sup> + 4(1)<sup>3</sup>(2x) + 6(1)<sup>2</sup>(2x)<sup>2</sup> + 4(1)(2x)<sup>3</sup> + (2x)<sup>4</sup></div>
+                                <div class="pl-12 font-semibold text-slate-900">= 1 + 8x + 24x<sup>2</sup> + 32x<sup>3</sup> + 16x<sup>4</sup></div>
+                            </div>
+                        </div>
+                        <!-- Part (ii) -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+                            <p class="font-sans font-bold text-xs uppercase tracking-wider text-brand-700 mb-2">Solution (ii)</p>
+                            <div class="space-y-1.5 whitespace-nowrap">
+                                <div>(2 &minus; x)<sup>5</sup> = (2 + (&minus;x))<sup>5</sup></div>
+                                <div class="pl-12">= (2)<sup>5</sup> + 5(2)<sup>4</sup>(&minus;x) + 10(2)<sup>3</sup>(&minus;x)<sup>2</sup> + 10(2)<sup>2</sup>(&minus;x)<sup>3</sup> + 5(2)(&minus;x)<sup>4</sup> + (&minus;x)<sup>5</sup></div>
+                                <div class="pl-12 font-semibold text-slate-900">= 32 &minus; 80x + 80x<sup>2</sup> &minus; 40x<sup>3</sup> + 10x<sup>4</sup> &minus; x<sup>5</sup></div>
+                            </div>
+                        </div>
+                        <!-- Part (iii) -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+                            <p class="font-sans font-bold text-xs uppercase tracking-wider text-brand-700 mb-2">Solution (iii)</p>
+                            <div class="space-y-2 whitespace-nowrap">
+                                <div>(x + <span class="frac"><span class="frac-num">2</span><span class="frac-den">x</span></span>)<sup>5</sup> = (x)<sup>5</sup> + 5(x)<sup>4</sup>(<span class="frac"><span class="frac-num">2</span><span class="frac-den">x</span></span>) + 10(x)<sup>3</sup>(<span class="frac"><span class="frac-num">2</span><span class="frac-den">x</span></span>)<sup>2</sup> + 10(x)<sup>2</sup>(<span class="frac"><span class="frac-num">2</span><span class="frac-den">x</span></span>)<sup>3</sup> + 5(x)(<span class="frac"><span class="frac-num">2</span><span class="frac-den">x</span></span>)<sup>4</sup> + (<span class="frac"><span class="frac-num">2</span><span class="frac-den">x</span></span>)<sup>5</sup></div>
+                                <div class="pl-14 font-semibold text-slate-900">= x<sup>5</sup> + 10x<sup>3</sup> + 40x + <span class="frac"><span class="frac-num">80</span><span class="frac-den">x</span></span> + <span class="frac"><span class="frac-num">80</span><span class="frac-den">x<sup>3</sup></span></span> + <span class="frac"><span class="frac-num">32</span><span class="frac-den">x<sup>5</sup></span></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Example 2 (added as a complete worked example) -->
+                <div class="example-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="example-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition" aria-expanded="false">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 rounded bg-brand-100 text-brand-700 text-xs font-bold mr-2">Example 2</span>
+                            <span class="font-semibold text-slate-900 text-sm sm:text-base">Expand <span class="math-expr">(2 + x)<sup>4</sup></span> in ascending powers of <span class="math-expr">x</span>, using the Binomial Theorem.</span>
+                        </div>
+                        <svg class="w-5 h-5 text-slate-400 flex-shrink-0 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7"/></svg>
+                    </button>
+                    <div class="example-body hidden px-6 pb-6 pt-3 border-t border-slate-100 text-sm sm:text-base math-expr overflow-x-auto space-y-3">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70 space-y-2">
+                            <p class="font-sans font-bold text-xs uppercase tracking-wider text-brand-700">Solution</p>
+                            <div>Using <span class="math-expr">(a + b)<sup>n</sup> = a<sup>n</sup> + n a<sup>n-1</sup>b + \frac{n(n-1)}{2!}a<sup>n-2</sup>b<sup>2</sup> + \cdots + b<sup>n</sup></span>,</div>
+                            <div>let <span class="math-expr">a = 2</span>, <span class="math-expr">b = x</span> and <span class="math-expr">n = 4</span>.</div>
+                            <div class="overflow-x-auto whitespace-nowrap">(2 + x)<sup>4</sup> = 2<sup>4</sup> + 4(2)<sup>3</sup>x + 6(2)<sup>2</sup>x<sup>2</sup> + 4(2)x<sup>3</sup> + x<sup>4</sup></div>
+                            <div class="font-bold text-slate-900">= 16 + 32x + 24x<sup>2</sup> + 8x<sup>3</sup> + x<sup>4</sup></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 3 -->
+                <div class="example-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="example-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 rounded bg-brand-100 text-brand-700 text-xs font-bold mr-2">Example 3</span>
+                            <span class="font-semibold text-slate-900 text-sm sm:text-base">Find the first three terms, in ascending power of <span class="math-expr">x</span>, of the expansion of <span class="math-expr">(3 &minus; x)<sup>5</sup></span>. Use the result to find the coefficient of <span class="math-expr">x<sup>2</sup></span> in <span class="math-expr">(1 &minus; 2x)(3 &minus; x)<sup>5</sup></span>.</span>
+                        </div>
+                        <svg class="w-5 h-5 text-slate-400 flex-shrink-0 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="example-body hidden px-6 pb-6 pt-3 border-t border-slate-100 text-sm sm:text-base math-expr overflow-x-auto">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70 space-y-2 whitespace-nowrap">
+                            <div>(3 &minus; x)<sup>5</sup> = (3)<sup>5</sup> + 5(3)<sup>4</sup>(&minus;x) + 10(3)<sup>3</sup>(&minus;x)<sup>2</sup> + &hellip;</div>
+                            <div class="pl-12">= 243 &minus; 405x + 270x<sup>2</sup> + &hellip;</div>
+                            <div class="pt-2">(1 &minus; 2x)(3 &minus; x)<sup>5</sup> = (1 &minus; 2x)(243 &minus; 405x + 270x<sup>2</sup> + &hellip;)</div>
+                            <div class="font-semibold text-brand-800">The coefficient of x<sup>2</sup> = 1(270) &minus; 2(&minus;405) = 270 + 810 = 1080</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 4 -->
+                <div class="example-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="example-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 rounded bg-brand-100 text-brand-700 text-xs font-bold mr-2">Example 4</span>
+                            <span class="font-semibold text-slate-900 text-sm sm:text-base">Prove that <span class="math-expr"><span class="comb-pre">n</span>C<span class="comb-sub">0</span> + <span class="comb-pre">n</span>C<span class="comb-sub">1</span> + <span class="comb-pre">n</span>C<span class="comb-sub">2</span> + &hellip; + <span class="comb-pre">n</span>C<span class="comb-sub">n</span> = 2<sup>n</sup></span>.</span>
+                        </div>
+                        <svg class="w-5 h-5 text-slate-400 flex-shrink-0 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="example-body hidden px-6 pb-6 pt-3 border-t border-slate-100 text-sm sm:text-base math-expr overflow-x-auto">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70 space-y-2 whitespace-nowrap">
+                            <div>(x + y)<sup>n</sup> = <span class="comb-pre">n</span>C<span class="comb-sub">0</span>x<sup>n</sup>y<sup>0</sup> + <span class="comb-pre">n</span>C<span class="comb-sub">1</span>x<sup>n&minus;1</sup>y<sup>1</sup> + <span class="comb-pre">n</span>C<span class="comb-sub">2</span>x<sup>n&minus;2</sup>y<sup>2</sup> + &hellip; + <span class="comb-pre">n</span>C<span class="comb-sub">n</span>x<sup>0</sup>y<sup>n</sup></div>
+                            <div class="font-sans text-slate-600 text-sm py-1">Letting <span class="math-expr font-semibold text-slate-800">x = 1</span> and <span class="math-expr font-semibold text-slate-800">y = 1</span>,</div>
+                            <div>(1 + 1)<sup>n</sup> = <span class="comb-pre">n</span>C<span class="comb-sub">0</span>1<sup>n</sup>1<sup>0</sup> + <span class="comb-pre">n</span>C<span class="comb-sub">1</span>1<sup>n&minus;1</sup>1<sup>1</sup> + <span class="comb-pre">n</span>C<span class="comb-sub">2</span>1<sup>n&minus;2</sup>1<sup>2</sup> + &hellip; + <span class="comb-pre">n</span>C<span class="comb-sub">n</span>1<sup>0</sup>1<sup>n</sup></div>
+                            <div class="font-semibold text-brand-800 pt-1">2<sup>n</sup> = <span class="comb-pre">n</span>C<span class="comb-sub">0</span> + <span class="comb-pre">n</span>C<span class="comb-sub">1</span> + <span class="comb-pre">n</span>C<span class="comb-sub">2</span> + &hellip; + <span class="comb-pre">n</span>C<span class="comb-sub">n</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 5 -->
+                <div class="example-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="example-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 rounded bg-brand-100 text-brand-700 text-xs font-bold mr-2">Example 5</span>
+                            <span class="font-semibold text-slate-900 text-sm sm:text-base">Find the first three terms, in ascending power of <span class="math-expr">x</span>, in the expansion of <span class="math-expr">(i) (1 + 2x)<sup>5</sup></span>, <span class="math-expr">(ii) (2 &minus; <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>x)<sup>6</sup></span>. Hence find the coefficient of <span class="math-expr">x<sup>2</sup></span> in <span class="math-expr">(1 + 2x)<sup>5</sup>(2 &minus; <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>x)<sup>6</sup></span>.</span>
+                        </div>
+                        <svg class="w-5 h-5 text-slate-400 flex-shrink-0 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="example-body hidden px-6 pb-6 pt-3 border-t border-slate-100 text-sm sm:text-base math-expr overflow-x-auto">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70 space-y-3 whitespace-nowrap">
+                            <div>
+                                <strong>(i)</strong> (1 + 2x)<sup>5</sup> = 1 + <span class="comb-pre">5</span>C<span class="comb-sub">1</span>(2x) + <span class="comb-pre">5</span>C<span class="comb-sub">2</span>(2x)<sup>2</sup> + &hellip; = 1 + 5(2x) + <span class="frac"><span class="frac-num">5&middot;4</span><span class="frac-den">1&middot;2</span></span>(4x<sup>2</sup>) + &hellip; = <strong>1 + 10x + 40x<sup>2</sup> + &hellip;</strong>
+                            </div>
+                            <div>
+                                <strong>(ii)</strong> (2 &minus; <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>x)<sup>6</sup> = <span class="comb-pre">6</span>C<span class="comb-sub">0</span>2<sup>6</sup> + <span class="comb-pre">6</span>C<span class="comb-sub">1</span>(2)<sup>5</sup>(&minus;<span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>x) + <span class="comb-pre">6</span>C<span class="comb-sub">2</span>(2)<sup>4</sup>(&minus;<span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>x)<sup>2</sup> + &hellip; = 64 &minus; 6(32)(<span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>x) + <span class="frac"><span class="frac-num">6&middot;5</span><span class="frac-den">1&middot;2</span></span>(16)(<span class="frac"><span class="frac-num">1</span><span class="frac-den">4</span></span>x<sup>2</sup>) + &hellip; = <strong>64 &minus; 96x + 60x<sup>2</sup> + &hellip;</strong>
+                            </div>
+                            <div class="pt-2 border-t border-slate-200">
+                                (1 + 2x)<sup>5</sup>(2 &minus; <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>x)<sup>6</sup> = (1 + 10x + 40x<sup>2</sup> + &hellip;)(64 &minus; 96x + 60x<sup>2</sup> + &hellip;)
+                            </div>
+                            <div class="font-semibold text-brand-800">
+                                The coefficient of x<sup>2</sup> = 1(60) + 10(&minus;96) + 40(64) = 60 &minus; 960 + 2560 = 1660
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 6 -->
+                <div class="example-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="example-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 rounded bg-brand-100 text-brand-700 text-xs font-bold mr-2">Example 6</span>
+                            <span class="font-semibold text-slate-900 text-sm sm:text-base">Expand <span class="math-expr">(1 &minus; 2x)<sup>16</sup></span> in ascending powers of <span class="math-expr">x</span> as far as the term in <span class="math-expr">x<sup>3</sup></span>. Use this result to find <span class="math-expr">0.998<sup>16</sup></span> correct to 6 decimal places.</span>
+                        </div>
+                        <svg class="w-5 h-5 text-slate-400 flex-shrink-0 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="example-body hidden px-6 pb-6 pt-3 border-t border-slate-100 text-sm sm:text-base math-expr overflow-x-auto">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70 space-y-2 whitespace-nowrap">
+                            <div>(1 &minus; 2x)<sup>16</sup> = 1 + <span class="comb-pre">16</span>C<span class="comb-sub">1</span>(&minus;2x) + <span class="comb-pre">16</span>C<span class="comb-sub">2</span>(&minus;2x)<sup>2</sup> + <span class="comb-pre">16</span>C<span class="comb-sub">3</span>(&minus;2x)<sup>3</sup> + &hellip;</div>
+                            <div class="pl-12">= 1 + 16(&minus;2x) + <span class="frac"><span class="frac-num">16&middot;15</span><span class="frac-den">1&middot;2</span></span>(4x<sup>2</sup>) + <span class="frac"><span class="frac-num">16&middot;15&middot;14</span><span class="frac-den">1&middot;2&middot;3</span></span>(&minus;8x<sup>3</sup>) + &hellip;</div>
+                            <div class="pl-12 font-semibold">= 1 &minus; 32x + 480x<sup>2</sup> &minus; 4480x<sup>3</sup> + &hellip;</div>
+                            <div class="pt-2 border-t border-slate-200">Since 0.998 = 1 &minus; 0.002,</div>
+                            <div class="pl-6">0.998<sup>16</sup> = (1 &minus; 0.002)<sup>16</sup> = (1 &minus; 2(0.001))<sup>16</sup></div>
+                            <div class="pl-6">= 1 &minus; 32(0.001) + 480(0.001)<sup>2</sup> &minus; 4480(0.001)<sup>3</sup> + &hellip;</div>
+                            <div class="pl-6">= 1 &minus; 0.032 + 0.00048 &minus; 0.00000448 + &hellip;</div>
+                            <div class="pl-6 font-semibold text-brand-800">= 0.968476 (6 decimal places)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 7 -->
+                <div class="example-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="example-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 rounded bg-brand-100 text-brand-700 text-xs font-bold mr-2">Example 7</span>
+                            <span class="font-semibold text-slate-900 text-sm sm:text-base">Find the term independent of <span class="math-expr">x</span> and the coefficient of <span class="math-expr">x<sup>5</sup></span> in the expansion of <span class="math-expr">(3 &minus; 2x)<sup>9</sup></span>.</span>
+                        </div>
+                        <svg class="w-5 h-5 text-slate-400 flex-shrink-0 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="example-body hidden px-6 pb-6 pt-3 border-t border-slate-100 text-sm sm:text-base math-expr overflow-x-auto">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70 space-y-2 whitespace-nowrap">
+                            <div>In the expansion of (3 &minus; 2x)<sup>9</sup>,</div>
+                            <div>(r + 1)<sup>th</sup> term = <span class="comb-pre">9</span>C<span class="comb-sub">r</span>(3)<sup>9&minus;r</sup>(&minus;2x)<sup>r</sup> = <span class="comb-pre">9</span>C<span class="comb-sub">r</span>(3)<sup>9&minus;r</sup>(&minus;2)<sup>r</sup>(x)<sup>r</sup></div>
+                            <div class="pt-2">To get the term independent of <span class="math-expr">x</span>, put <strong>r = 0</strong>:</div>
+                            <div class="pl-6 font-semibold text-brand-800">Term independent of x = <span class="comb-pre">9</span>C<span class="comb-sub">0</span>(3)<sup>9</sup>(&minus;2)<sup>0</sup> = 1 &middot; 19683 &middot; 1 = 19683</div>
+                            <div class="pt-2">To get the coefficient of <span class="math-expr">x<sup>5</sup></span>, put <strong>r = 5</strong>:</div>
+                            <div class="pl-6 font-semibold text-brand-800">Coefficient of x<sup>5</sup> = <span class="comb-pre">9</span>C<span class="comb-sub">5</span>(3)<sup>4</sup>(&minus;2)<sup>5</sup> = 126 &middot; 81 &middot; (&minus;32) = &minus;326592</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE LAB: BINOMIAL EXPANSION & TERM CALCULATOR -->
+        <section id="interactive-lab" class="scroll-mt-24 space-y-8">
+            <div class="border-b border-slate-200 pb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Interactive Laboratory</span>
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1">Binomial Expansion &amp; General Term Calculator</h2>
+                <p class="text-sm text-slate-600 mt-1">
+                    Experiment with <span class="math-expr font-semibold">(ax + by)<sup>n</sup></span> or <span class="math-expr font-semibold">(a + bx)<sup>n</sup></span> to compute exact combinatorial coefficients, full expansions, and any specific <span class="math-expr">(r + 1)<sup>th</sup></span> term.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+                <!-- Controls Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">First Term Coeff (a)</label>
+                        <input id="calc-a" type="number" value="1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none font-mono text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Second Term Coeff (b)</label>
+                        <input id="calc-b" type="number" value="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none font-mono text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Power (n: 1 to 10)</label>
+                        <input id="calc-n" type="number" min="1" max="10" value="4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none font-mono text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Target Index (r: 0 to n)</label>
+                        <input id="calc-r" type="number" min="0" max="10" value="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none font-mono text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Form</label>
+                        <select id="calc-mode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm bg-white">
+                            <option value="poly">(a + bx)ⁿ</option>
+                            <option value="two-var">(ax + by)ⁿ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Quick Presets -->
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="font-semibold text-slate-500">Quick Presets:</span>
+                    <button type="button" data-a="1" data-b="2" data-n="4" data-r="2" data-mode="poly" class="preset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-100 hover:text-brand-700 font-math transition">(1 + 2x)<sup>4</sup></button>
+                    <button type="button" data-a="2" data-b="-1" data-n="5" data-r="3" data-mode="poly" class="preset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-100 hover:text-brand-700 font-math transition">(2 &minus; x)<sup>5</sup></button>
+                    <button type="button" data-a="3" data-b="-1" data-n="5" data-r="2" data-mode="poly" class="preset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-100 hover:text-brand-700 font-math transition">(3 &minus; x)<sup>5</sup></button>
+                    <button type="button" data-a="3" data-b="-2" data-n="9" data-r="5" data-mode="poly" class="preset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-100 hover:text-brand-700 font-math transition">(3 &minus; 2x)<sup>9</sup></button>
+                    <button type="button" data-a="1" data-b="1" data-n="5" data-r="2" data-mode="two-var" class="preset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-100 hover:text-brand-700 font-math transition">(x + y)<sup>5</sup></button>
+                </div>
+
+                <!-- Results Display -->
+                <div id="calc-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+                    <!-- Specific (r + 1)th Term -->
+                    <div class="lg:col-span-5 bg-brand-50/70 border border-brand-200 rounded-xl p-5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Specific Term Finder</span>
+                        <h4 id="calc-term-title" class="text-base font-bold text-slate-900 mt-1 mb-3">3rd Term (r = 2)</h4>
+                        <div id="calc-term-steps" class="space-y-2 text-sm math-expr text-slate-800 overflow-x-auto">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Complete Expansion -->
+                    <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Complete Binomial Expansion</span>
+                            <span id="calc-term-count" class="text-xs font-medium text-slate-500">5 terms</span>
+                        </div>
+                        <div id="calc-expansion-output" class="space-y-3 text-sm sm:text-base math-expr text-slate-900 overflow-x-auto">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXERCISE 2.1 INTERACTIVE PRACTICE -->
+        <section id="exercise-2-1" class="scroll-mt-24 space-y-8 pb-12">
+            <div class="border-b border-slate-200 pb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Self-Assessment &amp; Practice</span>
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1">Exercise 2.1</h2>
+                <p class="text-sm text-slate-600 mt-1">
+                    Practice all problems from Page 17 of the Grade 11 Mathematics textbook. Click <strong>Show Answer</strong> on any item to verify your step-by-step solution.
+                </p>
+            </div>
+
+            <!-- Question 1: 9 Sub-parts -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+                <h3 class="text-lg font-bold text-slate-900">1. Expand the following.</h3>
+                <div id="ex-q1-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Rendered cleanly via JS -->
+                </div>
+            </div>
+
+            <!-- Questions 2, 3, 4, 5 -->
+            <div id="ex-q2-q5-list" class="space-y-4">
+                <!-- Rendered cleanly via JS -->
+            </div>
+        </section>
+
+
+        <!-- ABOUT CREATOR -->
+        <section id="about-creator" class="scroll-mt-24 space-y-8">
+            <div class="section-heading">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-800">About</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-900 mt-2">About the Creator</h2>
+                <p class="text-slate-600 mt-3 max-w-2xl">Personal information about the creator of this learning website.</p>
+            </div>
+            <div class="creator-card">
+                <div class="creator-photo-frame">
+                    <div class="creator-photo-placeholder">
+                        <img src="myphoto.jpg">
+                    </div>
+                </div>
+                <div class="creator-info">
+                    <h3>Personal Information</h3>
+                    <div class="creator-info-grid">
+                        <div class="creator-field"><span>Name</span><strong>Mg Oak Soe Khant</strong></div>
+                        <div class="creator-field"><span>Grade</span><strong>Grade-11</strong></div>
+                        <div class="creator-field"><span>Age</span><strong>18 Years old</strong></div>
+                        <div class="creator-field"><span>Date of Birth</span><strong>30.3.2008</strong></div>
+                        <div class="creator-field"><span>School</span><strong>Wisdom Villa Private High School</strong></div>
+                        <div class="creator-field"><span>Address</span><strong>Mandalay</strong></div>
+                        <div class="creator-field"><span>Father Name</span><strong>U Zaw Zaw Hlaing</strong></div>
+                        <div class="creator-field"><span>Phone Number</span><strong>09798636845</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qr-download-panel">
+                <div class="qr-download-copy">
+                    <span class="qr-eyebrow">Offline Learning Resource</span>
+                    <h3>Download This Educational Website</h3>
+                    <p>You can download and save this educational offline website file while connected to the internet.</p>
+                </div>
+                <div class="qr-placeholder" role="img" aria-label="Square placeholder for QR code">
+                    <span class="qr-symbol" aria-hidden="true">▦</span>
+                    <strong>QR CODE</strong>
+                    <span>1 : 1 image space</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Combinatorics Helper
+        function nCr(n, r) {
+            if (r < 0 || r > n) return 0;
+            if (r === 0 || r === n) return 1;
+            if (r > n / 2) r = n - r;
+            let res = 1;
+            for (let i = 1; i <= r; i++) {
+                res = (res * (n - i + 1)) / i;
+            }
+            return Math.round(res);
+        }
+
+        // 3. Interactive Pascal's Triangle Explorer
+        const pascalContainer = document.getElementById('pascal-triangle-container');
+        const pascalSlider = document.getElementById('pascal-rows-slider');
+        const pascalMaxVal = document.getElementById('pascal-max-val');
+        const pascalHoverInfo = document.getElementById('pascal-hover-info');
+
+        function renderPascalTriangle(maxN) {
+            pascalContainer.innerHTML = '';
+            for (let n = 1; n <= maxN; n++) {
+                const rowWrapper = document.createElement('div');
+                rowWrapper.className = 'w-full flex items-center justify-between px-2 sm:px-4';
+
+                // Left Binomial Label
+                const label = document.createElement('div');
+                label.className = 'w-24 text-left math-expr text-xs sm:text-sm font-semibold text-slate-600 flex-shrink-0';
+                label.innerHTML = n === 1 ? '(x + y)' : `(x + y)<sup>${n}</sup>`;
+                rowWrapper.appendChild(label);
+
+                // Triangle Numbers Row
+                const cellsRow = document.createElement('div');
+                cellsRow.className = 'flex-1 flex items-center justify-center gap-1.5 sm:gap-2.5';
+
+                for (let r = 0; r <= n; r++) {
+                    const val = nCr(n, r);
+                    const cell = document.createElement('button');
+                    cell.type = 'button';
+                    cell.dataset.n = n;
+                    cell.dataset.r = r;
+                    cell.dataset.val = val;
+                    cell.className = `pascal-cell min-w-[2.1rem] sm:min-w-[2.5rem] h-8 sm:h-9 px-1.5 rounded-lg font-mono text-xs sm:text-sm font-semibold border shadow-xs flex items-center justify-center cursor-pointer ${
+                        r === 0 || r === n
+                            ? 'bg-white border-slate-300 text-slate-700'
+                            : 'bg-brand-50 border-brand-200 text-brand-800'
+                    }`;
+                    cell.textContent = val;
+
+                    // Hover interactions to highlight parents
+                    cell.addEventListener('mouseenter', () => highlightPascalParents(n, r, val));
+                    cell.addEventListener('mouseleave', clearPascalHighlights);
+                    cell.addEventListener('click', () => highlightPascalParents(n, r, val));
+
+                    cellsRow.appendChild(cell);
+                }
+                rowWrapper.appendChild(cellsRow);
+
+                // Right spacer for symmetry
+                const rightSpacer = document.createElement('div');
+                rightSpacer.className = 'hidden sm:block w-24 text-right text-xs text-slate-400 font-mono flex-shrink-0';
+                rightSpacer.textContent = `n = ${n}`;
+                rowWrapper.appendChild(rightSpacer);
+
+                pascalContainer.appendChild(rowWrapper);
+            }
+        }
+
+        function highlightPascalParents(n, r, val) {
+            clearPascalHighlights();
+            const currentCell = pascalContainer.querySelector(`[data-n="${n}"][data-r="${r}"]`);
+            if (currentCell) {
+                currentCell.classList.remove('bg-white', 'bg-brand-50', 'text-slate-700', 'text-brand-800');
+                currentCell.classList.add('bg-brand-600', 'text-white', 'border-brand-700', 'ring-2', 'ring-brand-300');
+            }
+
+            if (n > 1 && r > 0 && r < n) {
+                const leftParent = pascalContainer.querySelector(`[data-n="${n - 1}"][data-r="${r - 1}"]`);
+                const rightParent = pascalContainer.querySelector(`[data-n="${n - 1}"][data-r="${r}"]`);
+                [leftParent, rightParent].forEach(p => {
+                    if (p) {
+                        p.classList.remove('bg-white', 'bg-brand-50', 'text-slate-700', 'text-brand-800');
+                        p.classList.add('bg-amber-400', 'text-slate-950', 'border-amber-500', 'ring-2', 'ring-amber-200');
+                    }
+                });
+                const p1 = nCr(n - 1, r - 1);
+                const p2 = nCr(n - 1, r);
+                pascalHoverInfo.innerHTML = `<span class="math-expr font-semibold text-brand-700"><span class="comb-pre">${n}</span>C<span class="comb-sub">${r}</span> = ${val}</span> &mdash; Obtained by adding the two values above: <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-mono font-bold">${p1} + ${p2} = ${val}</span>`;
+            } else {
+                pascalHoverInfo.innerHTML = `<span class="math-expr font-semibold text-brand-700"><span class="comb-pre">${n}</span>C<span class="comb-sub">${r}</span> = 1</span> &mdash; Outer boundary terms of Pascal's Triangle are always <strong>1</strong>.`;
+            }
+        }
+
+        function clearPascalHighlights() {
+            pascalContainer.querySelectorAll('.pascal-cell').forEach(cell => {
+                const r = parseInt(cell.dataset.r, 10);
+                const n = parseInt(cell.dataset.n, 10);
+                cell.className = `pascal-cell min-w-[2.1rem] sm:min-w-[2.5rem] h-8 sm:h-9 px-1.5 rounded-lg font-mono text-xs sm:text-sm font-semibold border shadow-xs flex items-center justify-center cursor-pointer ${
+                    r === 0 || r === n
+                        ? 'bg-white border-slate-300 text-slate-700'
+                        : 'bg-brand-50 border-brand-200 text-brand-800'
+                }`;
+            });
+        }
+
+        pascalSlider.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value, 10);
+            pascalMaxVal.textContent = val;
+            renderPascalTriangle(val);
+        });
+        renderPascalTriangle(5);
+
+        // 4. Proofs & Examples Accordion Controls
+        const theoremBtn = document.getElementById('toggle-theorem-proof');
+        const theoremContent = document.getElementById('theorem-proof-content');
+        const theoremIcon = document.getElementById('theorem-proof-icon');
+        theoremBtn.addEventListener('click', () => {
+            const isHidden = theoremContent.classList.toggle('hidden');
+            theoremBtn.querySelector('span').textContent = isHidden ? 'Show Combinatorial Proof' : 'Hide Combinatorial Proof';
+            theoremIcon.classList.toggle('rotate-180', !isHidden);
+        });
+
+        const corollaryBtn = document.getElementById('toggle-corollary-proof');
+        const corollaryContent = document.getElementById('corollary-proof-content');
+        corollaryBtn.addEventListener('click', () => {
+            corollaryContent.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.example-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.example-card');
+                const body = card.querySelector('.example-body');
+                const icon = btn.querySelector('svg');
+                body.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        document.getElementById('expand-all-examples').addEventListener('click', () => {
+            document.querySelectorAll('.example-card').forEach(card => {
+                card.querySelector('.example-body').classList.remove('hidden');
+                card.querySelector('.example-toggle svg').classList.add('rotate-180');
+            });
+        });
+
+        document.getElementById('collapse-all-examples').addEventListener('click', () => {
+            document.querySelectorAll('.example-card').forEach(card => {
+                card.querySelector('.example-body').classList.add('hidden');
+                card.querySelector('.example-toggle svg').classList.remove('rotate-180');
+            });
+        });
+
+        // 5. Interactive Binomial Expansion Calculator
+        const calcA = document.getElementById('calc-a');
+        const calcB = document.getElementById('calc-b');
+        const calcN = document.getElementById('calc-n');
+        const calcR = document.getElementById('calc-r');
+        const calcMode = document.getElementById('calc-mode');
+        const calcError = document.getElementById('calc-error');
+        const calcTermTitle = document.getElementById('calc-term-title');
+        const calcTermSteps = document.getElementById('calc-term-steps');
+        const calcTermCount = document.getElementById('calc-term-count');
+        const calcExpansionOutput = document.getElementById('calc-expansion-output');
+
+        function ordinal(num) {
+            const s = ['th', 'st', 'nd', 'rd'];
+            const v = num % 100;
+            return num + (s[(v - 20) % 10] || s[v] || s[0]);
+        }
+
+        function formatVarPower(variable, pow) {
+            if (pow === 0) return '';
+            if (pow === 1) return variable;
+            return `${variable}<sup>${pow}</sup>`;
+        }
+
+        function updateCalculator() {
+            const a = Number(calcA.value);
+            const b = Number(calcB.value);
+            let n = Math.floor(Number(calcN.value));
+            let r = Math.floor(Number(calcR.value));
+            const mode = calcMode.value;
+
+            if (isNaN(a) || isNaN(b) || isNaN(n) || n < 1 || n > 10) {
+                calcError.textContent = 'Please enter valid numbers with power n between 1 and 10.';
+                calcError.classList.remove('hidden');
+                return;
+            }
+            if (isNaN(r) || r < 0 || r > n) {
+                r = Math.max(0, Math.min(n, isNaN(r) ? 0 : r));
+                calcR.value = r;
+            }
+            calcR.max = n;
+            calcError.classList.add('hidden');
+
+            // Compute General Term (r + 1)th
+            const comb = nCr(n, r);
+            const aPow = Math.pow(a, n - r);
+            const bPow = Math.pow(b, r);
+            const termCoeff = comb * aPow * bPow;
+
+            let varPart = '';
+            if (mode === 'poly') {
+                varPart = formatVarPower('x', r);
+            } else {
+                varPart = formatVarPower('x', n - r) + formatVarPower('y', r);
+            }
+
+            calcTermTitle.textContent = `${ordinal(r + 1)} Term (r = ${r})`;
+            const firstTermSymbol = mode === 'poly' ? `(${a})` : `(${a}x)`;
+            const secondTermSymbol = mode === 'poly' ? `(${b}x)` : `(${b}y)`;
+
+            calcTermSteps.innerHTML = `
+                <div>(r + 1)<sup>th</sup> term = <span class="comb-pre">${n}</span>C<span class="comb-sub">${r}</span> ${firstTermSymbol}<sup>${n - r}</sup> ${secondTermSymbol}<sup>${r}</sup></div>
+                <div>= (${comb}) &middot; (${aPow}) &middot; (${bPow})${varPart ? ' &middot; ' + varPart : ''}</div>
+                <div class="pt-1 font-bold text-base text-brand-800">= ${termCoeff}${varPart}</div>
+            `;
+
+            // Compute Full Expansion
+            calcTermCount.textContent = `${n + 1} terms`;
+            const unsimplifiedParts = [];
+            const simplifiedParts = [];
+
+            for (let k = 0; k <= n; k++) {
+                const c = nCr(n, k);
+                const val = c * Math.pow(a, n - k) * Math.pow(b, k);
+                const vStr = mode === 'poly'
+                    ? formatVarPower('x', k)
+                    : formatVarPower('x', n - k) + formatVarPower('y', k);
+
+                unsimplifiedParts.push(`<span class="comb-pre">${n}</span>C<span class="comb-sub">${k}</span>(${a})<sup>${n - k}</sup>(${b})<sup>${k}</sup>${vStr}`);
+
+                if (val === 0) continue;
+                const absVal = Math.abs(val);
+                const coeffStr = (absVal === 1 && vStr !== '') ? '' : absVal.toString();
+                if (simplifiedParts.length === 0) {
+                    simplifiedParts.push(`${val < 0 ? '&minus;' : ''}${coeffStr}${vStr}`);
+                } else {
+                    simplifiedParts.push(`${val < 0 ? ' &minus; ' : ' + '}${coeffStr}${vStr}`);
+                }
+            }
+
+            const exprHeader = mode === 'poly'
+                ? `(${a} ${b >= 0 ? '+ ' + b : '&minus; ' + Math.abs(b)}x)<sup>${n}</sup>`
+                : `(${a}x ${b >= 0 ? '+ ' + b : '&minus; ' + Math.abs(b)}y)<sup>${n}</sup>`;
+
+            calcExpansionOutput.innerHTML = `
+                <div class="text-xs text-slate-500">Combinatorial Form:</div>
+                <div class="text-xs sm:text-sm text-slate-700 pb-2 border-b border-slate-200/80">
+                    ${exprHeader} = ${unsimplifiedParts.join(' + ')}
+                </div>
+                <div class="text-xs text-slate-500 pt-1">Simplified Expansion:</div>
+                <div class="text-base sm:text-lg font-bold text-brand-900">
+                    = ${simplifiedParts.length ? simplifiedParts.join('') : '0'}
+                </div>
+            `;
+        }
+
+        [calcA, calcB, calcN, calcR, calcMode].forEach(el => {
+            el.addEventListener('input', updateCalculator);
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                calcA.value = btn.dataset.a;
+                calcB.value = btn.dataset.b;
+                calcN.value = btn.dataset.n;
+                calcR.value = btn.dataset.r;
+                calcMode.value = btn.dataset.mode;
+                updateCalculator();
+            });
+        });
+        updateCalculator();
+
+        // 6. Exercise 2.1 Practice Problems & Solutions
+        const q1Problems = [
+            {
+                id: '(a)',
+                prompt: '(1 &minus; x)<sup>3</sup>',
+                answer: '1 &minus; 3x + 3x<sup>2</sup> &minus; x<sup>3</sup>'
+            },
+            {
+                id: '(b)',
+                prompt: '(a + 2b)<sup>3</sup>',
+                answer: 'a<sup>3</sup> + 6a<sup>2</sup>b + 12ab<sup>2</sup> + 8b<sup>3</sup>'
+            },
+            {
+                id: '(c)',
+                prompt: '(1 + <span class="frac"><span class="frac-num">2</span><span class="frac-den">3</span></span>x)<sup>3</sup>',
+                answer: '1 + 2x + <span class="frac"><span class="frac-num">4</span><span class="frac-den">3</span></span>x<sup>2</sup> + <span class="frac"><span class="frac-num">8</span><span class="frac-den">27</span></span>x<sup>3</sup>'
+            },
+            {
+                id: '(d)',
+                prompt: '(1 &minus; <span class="frac"><span class="frac-num">1</span><span class="frac-den">4</span></span>x)<sup>4</sup>',
+                answer: '1 &minus; x + <span class="frac"><span class="frac-num">3</span><span class="frac-den">8</span></span>x<sup>2</sup> &minus; <span class="frac"><span class="frac-num">1</span><span class="frac-den">16</span></span>x<sup>3</sup> + <span class="frac"><span class="frac-num">1</span><span class="frac-den">256</span></span>x<sup>4</sup>'
+            },
+            {
+                id: '(e)',
+                prompt: '(x + <span class="frac"><span class="frac-num">1</span><span class="frac-den">x</span></span>)<sup>4</sup>',
+                answer: 'x<sup>4</sup> + 4x<sup>2</sup> + 6 + <span class="frac"><span class="frac-num">4</span><span class="frac-den">x<sup>2</sup></span></span> + <span class="frac"><span class="frac-num">1</span><span class="frac-den">x<sup>4</sup></span></span>'
+            },
+            {
+                id: '(f)',
+                prompt: '(<span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>x + <span class="frac"><span class="frac-num">1</span><span class="frac-den">3</span></span>y)<sup>4</sup>',
+                answer: '<span class="frac"><span class="frac-num">1</span><span class="frac-den">16</span></span>x<sup>4</sup> + <span class="frac"><span class="frac-num">1</span><span class="frac-den">6</span></span>x<sup>3</sup>y + <span class="frac"><span class="frac-num">1</span><span class="frac-den">6</span></span>x<sup>2</sup>y<sup>2</sup> + <span class="frac"><span class="frac-num">2</span><span class="frac-den">27</span></span>xy<sup>3</sup> + <span class="frac"><span class="frac-num">1</span><span class="frac-den">81</span></span>y<sup>4</sup>'
+            },
+            {
+                id: '(g)',
+                prompt: '(x &minus; 2)<sup>5</sup>',
+                answer: 'x<sup>5</sup> &minus; 10x<sup>4</sup> + 40x<sup>3</sup> &minus; 80x<sup>2</sup> + 80x &minus; 32'
+            },
+            {
+                id: '(h)',
+                prompt: '(<span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span> &minus; 2x)<sup>5</sup>',
+                answer: '<span class="frac"><span class="frac-num">1</span><span class="frac-den">32</span></span> &minus; <span class="frac"><span class="frac-num">5</span><span class="frac-den">8</span></span>x + 5x<sup>2</sup> &minus; 20x<sup>3</sup> + 40x<sup>4</sup> &minus; 32x<sup>5</sup>'
+            },
+            {
+                id: '(i)',
+                prompt: '(<span class="frac"><span class="frac-num">a</span><span class="frac-den">2</span></span> &minus; <span class="frac"><span class="frac-num">3</span><span class="frac-den">b</span></span>)<sup>5</sup>',
+                answer: '<span class="frac"><span class="frac-num">a<sup>5</sup></span><span class="frac-den">32</span></span> &minus; <span class="frac"><span class="frac-num">15a<sup>4</sup></span><span class="frac-den">16b</span></span> + <span class="frac"><span class="frac-num">45a<sup>3</sup></span><span class="frac-den">4b<sup>2</sup></span></span> &minus; <span class="frac"><span class="frac-num">135a<sup>2</sup></span><span class="frac-den">2b<sup>3</sup></span></span> + <span class="frac"><span class="frac-num">405a</span><span class="frac-den">2b<sup>4</sup></span></span> &minus; <span class="frac"><span class="frac-num">243</span><span class="frac-den">b<sup>5</sup></span></span>'
+            }
+        ];
+
+        const q1Grid = document.getElementById('ex-q1-grid');
+        q1Problems.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between space-y-3';
+            card.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-xs text-brand-700">${item.id}</span>
+                    <button type="button" class="toggle-ans-btn text-xs font-semibold text-brand-600 hover:text-brand-800 underline">Show Answer</button>
+                </div>
+                <div class="math-expr text-base font-semibold text-slate-900">${item.prompt}</div>
+                <div class="ans-box hidden pt-2 border-t border-slate-200 math-expr text-xs sm:text-sm text-emerald-800 font-medium overflow-x-auto">
+                    = ${item.answer}
+                </div>
+            `;
+            const btn = card.querySelector('.toggle-ans-btn');
+            const box = card.querySelector('.ans-box');
+            btn.addEventListener('click', () => {
+                const hidden = box.classList.toggle('hidden');
+                btn.textContent = hidden ? 'Show Answer' : 'Hide Answer';
+            });
+            q1Grid.appendChild(card);
+        });
+
+        const q2to5Problems = [
+            {
+                num: '2.',
+                prompt: 'Find, in ascending powers of <span class="math-expr">x</span>, the first three terms of the expansions of <span class="math-expr">(1 &minus; 2x)<sup>4</sup></span> and <span class="math-expr">(2 + x<sup>2</sup>)<sup>5</sup></span>. Hence find the coefficient of <span class="math-expr">x<sup>2</sup></span> in the expansion of <span class="math-expr">(1 &minus; 2x)<sup>4</sup>(2 + x<sup>2</sup>)<sup>5</sup></span>.',
+                solution: `
+                    <div>(1 &minus; 2x)<sup>4</sup> = 1 + 4(&minus;2x) + 6(&minus;2x)<sup>2</sup> + &hellip; = <strong>1 &minus; 8x + 24x<sup>2</sup> + &hellip;</strong></div>
+                    <div>(2 + x<sup>2</sup>)<sup>5</sup> = 2<sup>5</sup> + 5(2)<sup>4</sup>(x<sup>2</sup>) + 10(2)<sup>3</sup>(x<sup>2</sup>)<sup>2</sup> + &hellip; = <strong>32 + 80x<sup>2</sup> + 80x<sup>4</sup> + &hellip;</strong></div>
+                    <div class="pt-1 text-emerald-900 font-bold">Coefficient of x<sup>2</sup> = 1(80) + 24(32) = 80 + 768 = 848</div>
+                `
+            },
+            {
+                num: '3.',
+                prompt: 'Find, in ascending powers of <span class="math-expr">x</span>, the first three terms of the expansions of <span class="math-expr">(1 + 2x)<sup>4</sup></span> and <span class="math-expr">(2 &minus; <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>x)<sup>5</sup></span>. Hence find the coefficient of <span class="math-expr">x<sup>2</sup></span> in the expansion of <span class="math-expr">(1 + 2x)<sup>4</sup>(2 &minus; <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>x)<sup>5</sup></span>.',
+                solution: `
+                    <div>(1 + 2x)<sup>4</sup> = 1 + 4(2x) + 6(2x)<sup>2</sup> + &hellip; = <strong>1 + 8x + 24x<sup>2</sup> + &hellip;</strong></div>
+                    <div>(2 &minus; <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>x)<sup>5</sup> = 2<sup>5</sup> + 5(2)<sup>4</sup>(&minus;<span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>x) + 10(2)<sup>3</sup>(&minus;<span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>x)<sup>2</sup> + &hellip; = <strong>32 &minus; 40x + 20x<sup>2</sup> + &hellip;</strong></div>
+                    <div class="pt-1 text-emerald-900 font-bold">Coefficient of x<sup>2</sup> = 1(20) + 8(&minus;40) + 24(32) = 20 &minus; 320 + 768 = 468</div>
+                `
+            },
+            {
+                num: '4.',
+                prompt: 'Find, in ascending powers of <span class="math-expr">x</span>, the first three terms of the expansions of <span class="math-expr">(1 + 2x)<sup>5</sup></span> and <span class="math-expr">(3 &minus; x)<sup>5</sup></span>. Hence find the coefficient of <span class="math-expr">x<sup>2</sup></span> in the expansion of <span class="math-expr">(3 + 5x &minus; 2x<sup>2</sup>)<sup>5</sup></span>.',
+                solution: `
+                    <div>(1 + 2x)<sup>5</sup> = 1 + 5(2x) + 10(2x)<sup>2</sup> + &hellip; = <strong>1 + 10x + 40x<sup>2</sup> + &hellip;</strong></div>
+                    <div>(3 &minus; x)<sup>5</sup> = 3<sup>5</sup> + 5(3)<sup>4</sup>(&minus;x) + 10(3)<sup>3</sup>(&minus;x)<sup>2</sup> + &hellip; = <strong>243 &minus; 405x + 270x<sup>2</sup> + &hellip;</strong></div>
+                    <div>Notice that (3 + 5x &minus; 2x<sup>2</sup>)<sup>5</sup> = [(1 + 2x)(3 &minus; x)]<sup>5</sup> = (1 + 2x)<sup>5</sup>(3 &minus; x)<sup>5</sup></div>
+                    <div class="pt-1 text-emerald-900 font-bold">Coefficient of x<sup>2</sup> = 1(270) + 10(&minus;405) + 40(243) = 270 &minus; 4050 + 9720 = 5940</div>
+                `
+            },
+            {
+                num: '5.',
+                prompt: 'Find the value of <span class="math-expr">(x + &radic;2)<sup>4</sup> + (x &minus; &radic;2)<sup>4</sup></span>.',
+                solution: `
+                    <div>(x + &radic;2)<sup>4</sup> = x<sup>4</sup> + 4x<sup>3</sup>(&radic;2) + 6x<sup>2</sup>(&radic;2)<sup>2</sup> + 4x(&radic;2)<sup>3</sup> + (&radic;2)<sup>4</sup> = x<sup>4</sup> + 4&radic;2x<sup>3</sup> + 12x<sup>2</sup> + 8&radic;2x + 4</div>
+                    <div>(x &minus; &radic;2)<sup>4</sup> = x<sup>4</sup> &minus; 4&radic;2x<sup>3</sup> + 12x<sup>2</sup> &minus; 8&radic;2x + 4</div>
+                    <div class="pt-1 text-emerald-900 font-bold">Sum = 2(x<sup>4</sup> + 12x<sup>2</sup> + 4) = 2x<sup>4</sup> + 24x<sup>2</sup> + 8</div>
+                `
+            }
+        ];
+
+        const q2to5List = document.getElementById('ex-q2-q5-list');
+        q2to5Problems.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3';
+            card.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <div class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                        <span class="font-bold text-slate-900 mr-1.5">${item.num}</span>
+                        ${item.prompt}
+                    </div>
+                    <button type="button" class="toggle-sol-btn flex-shrink-0 px-3.5 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold transition">
+                        Show Solution
+                    </button>
+                </div>
+                <div class="sol-box hidden bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 math-expr text-xs sm:text-sm text-slate-800 space-y-1.5 overflow-x-auto">
+                    ${item.solution}
+                </div>
+            `;
+            const btn = card.querySelector('.toggle-sol-btn');
+            const box = card.querySelector('.sol-box');
+            btn.addEventListener('click', () => {
+                const hidden = box.classList.toggle('hidden');
+                btn.textContent = hidden ? 'Show Solution' : 'Hide Solution';
+            });
+            q2to5List.appendChild(card);
+        });
+    </script>
+
+    <div class="site-progress" id="site-progress" aria-hidden="true"></div>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand-row" aria-label="School identity">
+                <div class="footer-logo-placeholder" aria-label="Left school logo placeholder"><img src="IMG_7096.png" style="width: auto; height: auto;"></div>
+                <div class="footer-school-name">Wisdom Villa Private High School</div>
+                <div class="footer-logo-placeholder" aria-label="Right school logo placeholder"><img src="IMG_7587.png" style="width: auto; height: auto;"></div>
+            </div>
+            <div class="footer-credit">Created by <strong>Mg Oak Soe Khant</strong></div>
+        </div>
+    </footer>
+    <script id="full-site-interactions">
+    (() => {
+        const header = document.querySelector('header');
+        const progress = document.getElementById('site-progress');
+        const topButton = document.getElementById('back-to-top');
+        const menu = document.getElementById('mobile-menu');
+        const menuButton = document.getElementById('mobile-menu-btn');
+
+        // Add a stable top anchor for the footer and back-to-top links.
+        if (!document.getElementById('top')) {
+            const anchor = document.createElement('span');
+            anchor.id = 'top';
+            anchor.setAttribute('aria-hidden', 'true');
+            document.body.prepend(anchor);
+        }
+
+        // Reveal lesson panels gently as they enter the viewport.
+        const revealTargets = document.querySelectorAll('main > section, main .grid > div, main .space-y-6 > div');
+        revealTargets.forEach((el, index) => {
+            if (el.closest('.site-footer')) return;
+            el.classList.add('reveal-on-scroll');
+            el.style.transitionDelay = `${Math.min(index % 4, 3) * 65}ms`;
+        });
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
+            revealTargets.forEach(el => observer.observe(el));
+        } else {
+            revealTargets.forEach(el => el.classList.add('is-visible'));
+        }
+
+        const navLinks = [...document.querySelectorAll('header nav a[href^="#"]')];
+        const targets = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+        if ('IntersectionObserver' in window && targets.length) {
+            const sectionObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active-link', link.getAttribute('href') === `#${entry.target.id}`);
+                        });
+                    }
+                });
+            }, { rootMargin: '-25% 0px -65% 0px' });
+            targets.forEach(target => sectionObserver.observe(target));
+        }
+
+        const updateScrollUI = () => {
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            const amount = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+            if (progress) progress.style.width = `${amount}%`;
+            if (header) header.classList.toggle('is-scrolled', window.scrollY > 12);
+            if (topButton) topButton.classList.toggle('visible', window.scrollY > 500);
+        };
+        window.addEventListener('scroll', updateScrollUI, { passive: true });
+        window.addEventListener('resize', updateScrollUI);
+        updateScrollUI();
+
+        topButton?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Close the mobile menu after selecting a section and keep its ARIA state accurate.
+        if (menuButton && menu) {
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.addEventListener('click', () => {
+                const opening = menu.classList.contains('hidden');
+                menu.classList.toggle('hidden');
+                menuButton.setAttribute('aria-expanded', String(opening));
+            });
+            menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                menuButton.setAttribute('aria-expanded', 'false');
+            }));
+        }
+    })();
+    </script>
+
+</body>
+</html>
